@@ -25,9 +25,8 @@ function love.keypressed(key)
 		love.event.quit()
 	end
 end
-
 function love.draw()
     push:start()
-    love.graphics.printf("Hello there!!", 0, WINDOW_HEIGHT / 2 - FONT_PIXEL, WINDOW_WIDTH, "center")
+    love.graphics.printf("Hello there!!", 0, VIRTUAL_HEIGHT / 2 - FONT_PIXEL, VIRTUAL_WIDTH, "center")
     push:finish()
 end
