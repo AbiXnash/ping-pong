@@ -3,8 +3,14 @@
 --- @field y number
 --- @field width number
 --- @field height number
-local Paddle = {}
+
+local Paddle = {
+	PADDLE_WIDTH = 5,
+	PADDLE_HEIGHT = 20
+}
+
 Paddle.__index = Paddle
+
 
 function Paddle.new(x, y, width, height)
 	local self = setmetatable({}, Paddle.__index)
@@ -28,4 +34,3 @@ function Paddle:draw()
 end
 
 return Paddle
-

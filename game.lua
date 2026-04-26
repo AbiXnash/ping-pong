@@ -42,4 +42,3 @@ function GameSettings:half(value)
 end
 
 return GameSettings
-
