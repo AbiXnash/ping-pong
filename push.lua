@@ -193,7 +193,6 @@ function push:applyShaders(canvas, shaders)
 	end
 	love.graphics.setShader(_shader)
 end
-
 function push:finish(shader)
 	love.graphics.setBackgroundColor(unpack(self._borderColor))
 	if self._canvas then
