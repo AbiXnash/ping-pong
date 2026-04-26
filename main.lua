@@ -49,13 +49,35 @@ function love.load()
 	paddleRight = Paddle.new(rightX, gameSettings:getVirtualHeight() - Paddle.PADDLE_HEIGHT - 8, Paddle.PADDLE_WIDTH,
 		Paddle.PADDLE_HEIGHT)
 
+	paddleLeft:setBoundary(gameSettings:getVirtualHeight())
+	paddleRight:setBoundary(gameSettings:getVirtualHeight())
+
 	-- ball meta
-	ball = Ball.new(utils.half(gameSettings:getVirtualWidth()), utils.half(gameSettings:getVirtualHeight()), BALL_RADIUS)
+	ball = Ball.new(utils.half(gameSettings:getVirtualWidth()), utils.half(gameSettings:getVirtualHeight()),
+		BALL_RADIUS)
 end
 
 function love.keypressed(key)
 	if key == KEY_ESCAPE then
 		love.event.quit()
+	end
+end
+
+function love.update(dt)
+	if love.keyboard.isDown('w') then
+		paddleLeft:moveUp(dt)
+	end
+
+	if love.keyboard.isDown('s') then
+		paddleLeft:moveDown(dt)
+	end
+
+	if love.keyboard.isDown('up') then
+		paddleRight:moveUp(dt)
+	end
+
+	if love.keyboard.isDown('down') then
+		paddleRight:moveDown(dt)
 	end
 end
 

@@ -4,7 +4,9 @@
 --- @field virtualWidth number
 --- @field virtualHeight number
 --- @field backgroundColor number[]
-local GameSettings = {}
+local GameSettings = {
+	GAME_PADDING = 5
+}
 GameSettings.__index = GameSettings
 
 function GameSettings.new()

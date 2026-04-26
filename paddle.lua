@@ -4,6 +4,10 @@
 --- @field width number
 --- @field height number
 
+local game = require("game")
+
+local PADDLE_SPEED = 200
+
 local Paddle = {
 	PADDLE_WIDTH = 5,
 	PADDLE_HEIGHT = 20
@@ -21,12 +25,17 @@ function Paddle.new(x, y, width, height)
 	return self
 end
 
+function Paddle:setBoundary(boundaryHeight)
+	self.boundaryHeight = boundaryHeight
+end
+
 function Paddle:moveUp(dt)
-	self.y = self.y - dt * 100
+	self.y = math.max(game.GAME_PADDING, self.y - dt * PADDLE_SPEED)
 end
 
 function Paddle:moveDown(dt)
-	self.y = self.y + dt * 100
+	local maxY = self.boundaryHeight - self.height
+	self.y = math.min(maxY - game.GAME_PADDING, self.y + dt * PADDLE_SPEED)
 end
 
 function Paddle:draw()
